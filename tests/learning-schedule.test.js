@@ -32,3 +32,11 @@ test('mobile branch dates follow the document rather than an invented recurrence
  assert.equal(learningOn('2026-11-17','A')[0].sourceDay,'B');
  assert.equal(learningOn('2027-02-03','A')[0].sourceDay,'B');
 });
+
+test('December 2 Emory session is cancelled with a new date pending; Rory and other sessions remain scheduled',()=>{
+ const event=learningOn('2026-12-02')[0];const fined=event.activities.find(a=>a.host==='Emory');
+ assert.equal(fined.status,'Cancelled');assert.match(fined.statusNote,/New date pending/);assert.match(fined.statusNote,/unable to attend/);
+ assert.equal(event.activities.find(a=>a.kind==='tabling').status,undefined);
+ assert.equal(learningOn('2026-12-07')[0].activities.find(a=>a.host==='Emory').status,undefined);
+ assert.equal(learningSchedule.flatMap(e=>e.activities).filter(a=>a.status==='Cancelled').length,1);
+});

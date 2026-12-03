@@ -25,7 +25,7 @@ export const learningSchedule = Object.entries(months).flatMap(([month,rows])=>r
  const school=schoolDateInfo(date);
  return {id:'cuped-learning-'+date,date,sourceDay,day:school.day||sourceDay,
   dayWarning:school.day&&school.day!==sourceDay?`Schedule PDF lists ${sourceDay}-Day; the school calendar lists ${school.day}-Day. Confirm with the program team.`:'',
-  mobile:codes.includes('M'),activities:codes.map(activity)};
+  mobile:codes.includes('M'),activities:codes.map(activity).map(item=>date==='2026-12-02'&&item.host==='Emory'?{...item,status:'Cancelled',statusNote:'New date pending. Emory was unable to attend on December 2.'}:item)};
 }));
 export function learningOn(date, filter='All') {
  return learningSchedule.filter(event=>event.date===date&&(filter==='All'||event.day===filter));
