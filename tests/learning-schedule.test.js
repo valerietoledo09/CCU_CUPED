@@ -15,7 +15,7 @@ test('learning hosts and times stay separate from work assignments and intern vi
  assert.equal(activities.filter(a=>a.title.includes('Module')).length,20);
  for(const a of activities){
   if(a.title.startsWith('Classroom')||a.kind==='tabling')assert.equal(a.host,'Rory');
-  if(a.title.startsWith('FinEd')){assert.equal(a.host,'Emory');assert.equal(a.time,'Time not listed');}
+  if(a.title.startsWith('FinEd')){assert.equal(a.host,'Emory');assert.equal(a.time,a.title.includes('Reality Fair')?'8:00 a.m.–12:15 p.m.':'Time not listed');}
  }
  const state=initialState();assert.equal(state.visits.length,0);assert.equal(state.assignments,undefined);
  assert.equal(learningOn('2026-10-28','A').length,1);

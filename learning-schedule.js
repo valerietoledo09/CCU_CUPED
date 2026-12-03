@@ -15,7 +15,7 @@ const months = {
 function activity(code) {
  if(code[0]==='P')return {kind:'learning',title:`Classroom presentation ${code.slice(1)} with Rory`,host:'Rory',time:'9:35–11:35 a.m.'};
  if(code[0]==='F')return {kind:'learning',title:`FinEd · Module ${code.slice(1)} with Emory`,host:'Emory',time:'Time not listed'};
- if(code==='R')return {kind:'learning',title:'FinEd · Reality Fair with Emory',host:'Emory',time:'Time not listed'};
+ if(code==='R')return {kind:'learning',title:'FinEd · Reality Fair with Emory',host:'Emory',time:'8:00 a.m.–12:15 p.m.'};
  if(code==='T')return {kind:'tabling',title:'Tabling with Rory',host:'Rory',time:'10:30 a.m.–12:44 p.m.'};
  if(code==='M')return {kind:'mobile',title:'Mobile branch',host:null,time:'10:30 a.m.–12:44 p.m.'};
  return {kind:'learning',title:'CUPED orientation',host:null,time:'Time not listed'};

@@ -9,7 +9,7 @@ import {defaultSchoolWeek} from './school-week.js?v=28';
 import {blankRotation,previousRotation,latestRotation} from './rotations.js?v=27';
 import {applyNewPresentationTeams,changeSnapshot,recordCalendarChanges,recentUpdates,teacherProgress} from './calendar-updates.js?v=42';
 import {moveGornailToPending,pendingVisits} from './pending-visits.js?v=22';
-import {learningSchedule,learningOn} from './learning-schedule.js?v=46';
+import {learningSchedule,learningOn} from './learning-schedule.js?v=47';
 import {schoolDateInfo,calendarRange} from './school-calendar.js';
 import {fileToTeamPhoto,isValidTeamPhoto} from './team-photo.js';
 import {requireInternAccess} from './intern-access.js?v=44';
